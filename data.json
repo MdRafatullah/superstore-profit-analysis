@@ -1,0 +1,139 @@
+{
+ "kpi": {
+  "sales": 2297201,
+  "profit": 286397,
+  "margin": 12.5,
+  "deep_lines": 1393,
+  "deep_share": 13.9,
+  "deep_profit": -135376
+ },
+ "bands": {
+  "labels": [
+   "0%",
+   "1-10%",
+   "11-20%",
+   "21-30%",
+   "31-40%",
+   "41-50%",
+   "50%+"
+  ],
+  "margin": [
+   29.5,
+   16.6,
+   11.6,
+   -10.0,
+   -19.4,
+   -35.7,
+   -119.2
+  ]
+ },
+ "region": {
+  "labels": [
+   "Central",
+   "East",
+   "South",
+   "West"
+  ],
+  "profit": [
+   -52392.0,
+   -42089.0,
+   -24880.0,
+   -16015.0
+  ]
+ },
+ "sub": {
+  "labels": [
+   "Tables",
+   "Bookcases",
+   "Supplies",
+   "Fasteners",
+   "Machines",
+   "Labels",
+   "Art",
+   "Envelopes",
+   "Furnishings",
+   "Appliances",
+   "Storage",
+   "Chairs",
+   "Binders",
+   "Paper",
+   "Accessories",
+   "Phones",
+   "Copiers"
+  ],
+  "profit": [
+   -17726.0,
+   -3473.0,
+   -1189.0,
+   950.0,
+   3385.0,
+   5546.0,
+   6528.0,
+   6964.0,
+   13059.0,
+   18138.0,
+   21279.0,
+   26590.0,
+   30222.0,
+   34054.0,
+   41937.0,
+   44516.0,
+   55618.0
+  ]
+ },
+ "states": {
+  "labels": [
+   "Texas",
+   "Ohio",
+   "Pennsylvania",
+   "Illinois",
+   "North Carolina",
+   "Colorado",
+   "Tennessee",
+   "Arizona",
+   "Florida",
+   "Oregon"
+  ],
+  "profit": [
+   -25729.0,
+   -16971.0,
+   -15560.0,
+   -12608.0,
+   -7491.0,
+   -6528.0,
+   -5342.0,
+   -3428.0,
+   -3399.0,
+   -1190.0
+  ]
+ },
+ "year": {
+  "labels": [
+   "2014",
+   "2015",
+   "2016",
+   "2017"
+  ],
+  "sales": [
+   484248.0,
+   470532.0,
+   609206.0,
+   733215.0
+  ],
+  "profit": [
+   49544.0,
+   61619.0,
+   81795.0,
+   93439.0
+  ]
+ },
+ "furniture": {
+  "sales": 742000,
+  "profit": 18451,
+  "margin": 2.5
+ },
+ "tables": {
+  "deep": -30698,
+  "other": 12973
+ }
+}
