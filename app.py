@@ -153,5 +153,6 @@ with tab3:
     monthly = d.groupby("Month")[["Sales", "Profit"]].sum().reset_index()
     fig = px.line(monthly, x="Month", y=["Sales", "Profit"], markers=True,
                   color_discrete_map={"Sales": GREY, "Profit": GAIN})
+    fig.update_traces(hovertemplate="%{fullData.name} = %{y:$,.0f}<extra></extra>")
     fig.update_layout(yaxis_title="Dollars", xaxis_title="")
     st.plotly_chart(style(fig, "Line chart: monthly sales and profit", 440))
