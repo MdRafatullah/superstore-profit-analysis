@@ -7,13 +7,13 @@ Superstore has 9,994 order lines (2014–2017), $2.30M in sales and $286K in pro
 ## Problem 1: How much profit do deep discounts destroy?
 - Margin is **29.5%** with no discount and **–119%** on discounts above 50%. Profit turns negative above about 20%.
 - Order lines discounted **30% or more** are 14% of all lines (1,393) but lost **$135K**, almost half of total profit.
-- Charts: bar (margin by discount band), histogram (discount spread), scatter (discount vs profit).
+- Charts: bar (margin by discount band), histogram (discount spread), grouped bar (total profit by category: under 30% vs 30%+ discount).
 
 ## Problem 2: Which products and states sell well but lose money?
 - **Furniture** has $742K in sales but only a **2.5% margin**. Tables (–$17.7K) and Bookcases (–$3.5K) lose money.
 - Tables discounted 30%+ lost $30.7K, while all other Tables sales made +$13.0K.
 - Texas, Ohio, Pennsylvania and Illinois are the four least profitable states.
-- Charts: bar (sub-category and state profit), box plot (profit spread by category), line (monthly trend).
+- Charts: bar (sub-category and state profit), grouped bar (sales vs profit by category), line (monthly trend).
 
 ## Recommendations
 1. Cap discounts at 20%, or require approval above that.
