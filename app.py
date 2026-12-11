@@ -155,5 +155,3 @@ with tab3:
                   color_discrete_map={"Sales": GREY, "Profit": GAIN})
     fig.update_layout(yaxis_title="Dollars", xaxis_title="")
     st.plotly_chart(style(fig, "Line chart: monthly sales and profit", 440))
-
-st.caption("Source: Sample – Superstore dataset (Kaggle). Built with Python, pandas, Plotly and Streamlit.")
