@@ -112,11 +112,16 @@ with tab1:
     fig.update_layout(xaxis_tickformat=".0%", yaxis_title="Order lines", xaxis_title="Discount")
     c2.plotly_chart(style(fig, "Histogram: how discounts are spread"))
 
-    fig = px.scatter(d, x="Discount", y="Profit", color="Category", opacity=0.55,
-                     color_discrete_sequence=[GAIN, LOSS, GREY])
+    cat_disc = d.groupby(["Category", "Group"], as_index=False)["Profit"].sum()
+    cat_disc["Label"] = cat_disc["Profit"].map(money)
+    fig = px.bar(cat_disc, x="Category", y="Profit", color="Group", barmode="group", text="Label",
+                 color_discrete_map={"30%+ discount": LOSS, "Under 30%": GAIN},
+                 category_orders={"Group": ["Under 30%", "30%+ discount"]})
     fig.add_hline(y=0, line_dash="dash", line_color="#777")
-    fig.update_layout(xaxis_tickformat=".0%", yaxis_title="Profit per order line ($)")
-    st.plotly_chart(style(fig, "Scatter plot: discount vs profit", 440))
+    fig.update_traces(textposition="outside", cliponaxis=False)
+    fig.update_layout(yaxis_title="Total profit ($)", xaxis_title="")
+    st.plotly_chart(style(fig, "Grouped bar chart: total profit by category (under 30% vs 30%+ discount)", 430))
+    st.caption("Every category earns strong profit under 30% discount (blue) and loses money on 30%+ discounts (red).")
 
 # ---------------- Problem 2: products and states ----------------
 with tab2:
@@ -127,13 +132,21 @@ with tab2:
     states = d.groupby("State")["Profit"].sum().sort_values().head(10).round(0)
     c2.plotly_chart(hbar(states, "Bar chart: 10 least profitable states", "Profit ($)"))
 
-    fig = px.box(d, x="Category", y="Profit", color="Category", points="outliers",
-                 color_discrete_sequence=[GAIN, LOSS, GREY])
-    q_lo, q_hi = d["Profit"].quantile([0.01, 0.99])
-    fig.update_yaxes(range=[q_lo, q_hi], title="Profit per order line ($)")
-    fig.update_layout(showlegend=False)
-    st.plotly_chart(style(fig, "Box plot: profit spread by category", 420))
-    st.caption("The vertical axis shows the middle 98% of order lines so that a few extreme values do not flatten the boxes.")
+    cat = d.groupby("Category", as_index=False)[["Sales", "Profit"]].sum()
+    cat["Margin"] = cat["Profit"].div(cat["Sales"]).mul(100).fillna(0).round(1)
+    fig = go.Figure([
+        go.Bar(name="Sales", x=cat["Category"], y=cat["Sales"], marker_color=GREY,
+               text=[money(v) for v in cat["Sales"]], textposition="outside"),
+        go.Bar(name="Profit", x=cat["Category"], y=cat["Profit"],
+               marker_color=[LOSS if v < 0 else GAIN for v in cat["Profit"]],
+               text=[f"{money(p)} ({m:.1f}%)" for p, m in zip(cat["Profit"], cat["Margin"])],
+               textposition="outside"),
+    ])
+    fig.add_hline(y=0, line_dash="dash", line_color="#777")
+    fig.update_traces(cliponaxis=False)
+    fig.update_layout(barmode="group", yaxis_title="Dollars ($)", xaxis_title="")
+    st.plotly_chart(style(fig, "Grouped bar chart: sales vs profit by category", 430))
+    st.caption("All three categories generate similar sales, but Furniture keeps far less as profit (with profit margin shown on each bar).")
 
 # ---------------- Trend ----------------
 with tab3:
