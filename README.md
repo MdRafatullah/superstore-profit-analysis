@@ -1,6 +1,6 @@
 # Superstore Profit Analysis (Python Portfolio Project)
 
-**Course:** Data Analytics | **Dataset:** [Sample – Superstore (Kaggle)](PASTE_KAGGLE_LINK_HERE) | **Live dashboard:** [PASTE_STREAMLIT_LINK_HERE](PASTE_STREAMLIT_LINK_HERE)
+**Course:** Data Analytics | **Dataset:** [Sample – Superstore (Kaggle)](PASTE_KAGGLE_LINK_HERE) | **Live dashboard:** [Superstore Profit Analysis (Streamlit)](https://mdrafatullah-superstore-profit-analysis-app-t7ghoo.streamlit.app/)
 
 Superstore has 9,994 order lines (2014–2017), $2.30M in sales and $286K in profit (12.5% margin). This project answers two business questions with Python (pandas, Plotly) and shares the findings in an interactive Streamlit dashboard. Filters on the left cover year, region, category, segment and discount range.
 
